@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# harfoundation.org.au
 
-## Getting Started
+Website for HAR Cultural Foundation Ltd. Next.js 16 (App Router, Cache Components), deployed on Vercel.
+Content editing for **What’s On** and **Journal (山书心声)** is in Sanity Studio (`/studio`).
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without any environment variables the site runs on built-in content (`lib/seed.ts`): the HAR Creative Week 2026 programme and the 2027 announcement. Copy `.env.example` to `.env.local` to connect services.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| | |
+|---|---|
+| `app/` | One folder per page. URLs match the old Squarespace site (`/about-us`, `/our-mission`, `/our-vision`, `/harbookclub`). |
+| `lib/pages.json` | Verbatim text of the four original pages, copied from the old site. Do not edit wording without sign-off. |
+| `lib/content.ts` | Reads events and stories from Sanity, or from `lib/seed.ts` when Sanity isn’t connected. Cached for minutes; the publish webhook refreshes it at once. |
+| `components/` | Header, footer, page blocks, forms. |
+| `app/globals.css` | All styles. Palette: `#141414` ground, `#f7f3ea` text, one accent `#e0cbb4`. Type: Helvetica Neue / Helvetica. |
+| `public/img`, `public/video` | Photos and the 10-second hero loop. |
+| `studio/` | Sanity Studio (separate `npm install`). |
 
-## Learn More
+## Services to connect
 
-To learn more about Next.js, take a look at the following resources:
+| Service | What for | Env vars |
+|---|---|---|
+| Sanity | Events and Journal editing | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET` |
+| Stripe Payment Links | Donations with automatic tax receipts | `NEXT_PUBLIC_DONATE_URL_ONCE`, `NEXT_PUBLIC_DONATE_URL_MONTHLY` |
+| Resend | Contact form and newsletter emails | `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` |
+| ACNC | Registered Charity Tick (download from the ACNC Charity Portal into `public/`) | `NEXT_PUBLIC_ACNC_TICK_SRC` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Sanity setup (once)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd studio
+npm install
+npx sanity login
+npx sanity init --env      # create the project; note the project ID
+SANITY_STUDIO_PROJECT_ID=<id> npx sanity deploy   # Studio at https://har-foundation.sanity.studio
+```
 
-## Deploy on Vercel
+Then in sanity.io/manage → API: add the site’s domain under CORS origins, and add a webhook
+(`POST https://www.harfoundation.org.au/api/revalidate`, header `Authorization: Bearer <SANITY_REVALIDATE_SECRET>`, projection `{_type}`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push this folder to a GitHub repository, import it at vercel.com/new, add the environment variables, then point `harfoundation.org.au` at Vercel (Settings → Domains).
+
+## Not done yet
+
+- Chinese version: the EN/中文 switch currently shows a “coming soon” notice.
+- Governance reports: add entries to `REPORTS` in `app/governance/page.tsx` once supplied.
+- Privacy statement page.
+- Helvetica web-font licence (Helvetica Now / Neue Haas). Without it, Windows shows Arial.

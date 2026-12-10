@@ -1,0 +1,17 @@
+{
+  "name": "har-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Content editor for harfoundation.org.au: What's On events and Journal (山书心声) stories",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0"
+  }
+}
