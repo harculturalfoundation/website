@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getEvents, getPosts } from "@/lib/content";
 import { CW_URL } from "@/lib/site";
 import { Fill, Story, SupportCard } from "@/components/blocks";
-import { EventRail, HeroVideo } from "@/components/HomeClient";
+import { EventRail } from "@/components/HomeClient";
+import { HeroSlides } from "@/components/HeroSlides";
 
 /** Shown in the story wall until six Journal stories are published. Real photographs from HAR Creative Week 2026. */
 const PHOTO_WALL = [
@@ -24,12 +25,11 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <HeroVideo />
+        <HeroSlides />
         <div className="in">
           <h1>Building Belonging Through Culture, Reading, and Community</h1>
           <p>A Creative Space to Belong, Connect, and Grow</p>
         </div>
-        <span className="cue">Cyanotype workshop, HAR Creative Week 2026</span>
       </section>
 
       <section className="band">

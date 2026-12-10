@@ -1,32 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useReducedMotion, useToday } from "@/lib/client-hooks";
+import { useMemo, useRef, useState } from "react";
+import { useToday } from "@/lib/client-hooks";
 import type { EventItem } from "@/lib/types";
 import { CW_URL, splitDate } from "@/lib/site";
 import { TCard } from "./blocks";
-
-export function HeroVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const reduced = useReducedMotion();
-  const [choice, setChoice] = useState<boolean | null>(null);
-  const paused = choice ?? reduced;
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    if (paused) v.pause();
-    else v.play().catch(() => {});
-  }, [paused]);
-  const toggle = () => setChoice(!paused);
-  return (
-    <>
-      <video ref={ref} src="/video/hero.mp4" poster="/img/hero-poster.jpg" muted loop playsInline aria-hidden="true" />
-      <button className="ctl" type="button" onClick={toggle} aria-label={paused ? "Play background video" : "Pause background video"}>
-        {paused ? "▶" : "❚❚"}
-      </button>
-    </>
-  );
-}
 
 /** Upcoming events rail. Dates are compared in the visitor's browser so the static page never goes stale. */
 export function EventRail({ events }: { events: EventItem[] }) {
