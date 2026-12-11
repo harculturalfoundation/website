@@ -347,3 +347,8 @@ input:focus,textarea:focus,select:focus,.pill:focus-visible,a:focus-visible,butt
 .note{font-size:14px;color:var(--mute)}
 .railsec{padding:0 0 0 var(--pad)}
 .railin{max-width:calc(1360px + (100vw - 1360px)/2);margin-left:max(0px,calc((100vw - 1360px)/2 - var(--pad)))}
+
+.bcopen .visitdl{grid-template-columns:6.5em minmax(0,1fr)}
+.bcopen .visitdl dt{color:var(--black)}
+.bcopen .visitdl dd{color:#4a4640}
+.bcopen{text-align:left}

@@ -27,7 +27,7 @@ export default async function EventPage({ params }: PageProps<"/whats-on/[slug]"
       <Band>
         <div className="col">
           <div className="infobox" style={{ marginTop: 0 }}>
-            <div><h3>Date</h3><p>{longDate(e.date)}</p></div>
+            <div><h3>Date</h3><p>{e.dateTba ? "To be announced" : longDate(e.date)}</p></div>
             <div><h3>When &amp; where</h3><p>{e.when}</p></div>
           </div>
           {e.summary && <p className="lede" style={{ marginTop: 40 }}>{e.summary}</p>}

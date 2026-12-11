@@ -45,10 +45,17 @@ export function EventList({ events }: { events: EventItem[] }) {
             const href = e.externalUrl || `/whats-on/${e.slug}`;
             const inner = (
               <>
-                <time dateTime={e.date}>
-                  <b>{d}</b>
-                  {m} {y}
-                </time>
+                {e.dateTba ? (
+                  <time>
+                    <b>TBA</b>
+                    {y}
+                  </time>
+                ) : (
+                  <time dateTime={e.date}>
+                    <b>{d}</b>
+                    {m} {y}
+                  </time>
+                )}
                 <div>
                   <span className="chip">{e.category}</span>
                   <h3 style={{ marginTop: 10 }}>{e.title}</h3>

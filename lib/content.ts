@@ -21,7 +21,7 @@ function toImg(image: SanityImage, fallbackAlt: string, width = 1600): Img | und
   return { src: builder.image(image).width(width).auto("format").quality(80).url(), alt: image.alt || fallbackAlt };
 }
 
-const EVENT_FIELDS = `"slug": slug.current, title, category, date, when, summary, image, externalUrl, body`;
+const EVENT_FIELDS = `"slug": slug.current, title, category, date, dateTba, when, summary, image, externalUrl, body`;
 const POST_FIELDS = `"slug": slug.current, title, category, date, excerpt, image, author, readMinutes, body`;
 
 type RawEvent = Omit<EventItem, "image"> & { image?: SanityImage };

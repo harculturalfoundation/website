@@ -16,6 +16,7 @@ export const event = defineType({
       validation: (r) => r.required(),
     }),
     defineField({ name: "date", title: "Date 日期 (first day)", type: "date", validation: (r) => r.required() }),
+    defineField({ name: "dateTba", title: "Date not fixed yet 日期待定", type: "boolean", description: "Tick to show “TBA” instead of the date. Still set an approximate date above for ordering.", initialValue: false }),
     defineField({ name: "when", title: "Time and place 时间地点", type: "string", description: "e.g. Saturday 2:00 pm · Reading room", validation: (r) => r.required() }),
     defineField({ name: "summary", title: "Short description 简介", type: "text", rows: 3, validation: (r) => r.max(240) }),
     defineField({

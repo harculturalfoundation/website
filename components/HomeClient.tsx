@@ -33,7 +33,7 @@ export function EventRail({ events }: { events: EventItem[] }) {
       >
         <TCard
           href="/harbookclub"
-          img={{ src: "/img/h18.jpg", alt: "Young readers at work in the HAR Book Club reading room" }}
+          img={{ src: "/img/o22.jpg", alt: "Rows of bookshelves in the HAR Book Club reading room" }}
           chip={<>Reading <i /> Tue–Thu</>}
           title="HAR Book Club reading room"
           text="Open Tuesday to Thursday, 10:00 am – 5:00 pm. Free admission, on-site reading, and study."
@@ -46,7 +46,7 @@ export function EventRail({ events }: { events: EventItem[] }) {
               href={e.externalUrl || `/whats-on/${e.slug}`}
               external={Boolean(e.externalUrl)}
               img={e.image || { src: "/img/h241.jpg", alt: "" }}
-              chip={<>{e.category} <i /> {+d} {m} {y}</>}
+              chip={e.dateTba ? <>{e.category} <i /> Dates TBA</> : <>{e.category} <i /> {+d} {m} {y}</>}
               title={e.title}
               text={e.summary || e.when}
             />

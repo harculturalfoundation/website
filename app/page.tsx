@@ -8,7 +8,7 @@ import { HeroSlides } from "@/components/HeroSlides";
 /** Shown in the story wall until six Journal stories are published. Real photographs from HAR Creative Week 2026. */
 const PHOTO_WALL = [
   { src: "/img/h245.jpg", alt: "The words 家的定義 on the exhibition wall", title: "— what does home mean?", small: "Interactive installation" },
-  { src: "/img/h237.jpg", alt: "A singer in rehearsal", title: "— HOPE 2026", small: "Community concert" },
+  { src: "/img/stage.jpg", alt: "Two musicians performing on the outdoor stage", title: "— HOPE 2026", small: "Community concert" },
   { src: "/img/h246.jpg", alt: "A ceramic vessel with a flowering branch", title: "— group exhibition", small: "Diaspora & Reunion" },
   { src: "/img/h100.jpg", alt: "A lecture in the reading room", title: "— culture lectures", small: "Four evenings of talks" },
   { src: "/img/h83.jpg", alt: "A cyanotype print drying on a line", title: "— printing with sunlight", small: "Cyanotype workshop" },
@@ -83,7 +83,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="fcard">
             <div className="im">
-              <Fill img={{ src: "/img/h83.jpg", alt: "A cyanotype print drying on a line in the garden" }} sizes="(max-width:900px) 100vw, 540px" />
+              <Fill img={{ src: "/img/birds.jpg", alt: "A flock of birds flying in a circle against a blue sky" }} sizes="(max-width:900px) 100vw, 540px" />
             </div>
             <div className="tx cwtx">
               <p className="label" style={{ color: "#6a665f", marginBottom: 14 }}>Annual program</p>

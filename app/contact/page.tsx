@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
-      <PageHero img={{ src: "/img/o38.jpg", alt: "Bookshelves in the HAR Book Club reading room" }} title="Visit & contact" crumb="Visit" caption="The HAR Book Club reading room" short />
+      <PageHero img={{ src: "/img/o22.jpg", alt: "Rows of bookshelves in the HAR Book Club reading room" }} title="Visit & contact" crumb="Visit" caption="The HAR Book Club reading room" position="50% 45%" short />
       <section className="band">
         <div className="wrap cgrid">
           <div>

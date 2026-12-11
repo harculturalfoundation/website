@@ -12,6 +12,8 @@ export type EventItem = {
   category: Category;
   /** ISO date, YYYY-MM-DD, of the first day */
   date: string;
+  /** True when the date is not fixed yet: listings show "TBA" instead of the day and month */
+  dateTba?: boolean;
   /** Free text such as "Saturday 2:00 pm · Reading room" */
   when: string;
   summary?: string;
