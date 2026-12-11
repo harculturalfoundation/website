@@ -3,6 +3,20 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Img } from "@/lib/types";
 
+/** Two portrait photos side by side. */
+export function FigurePair({ imgs, caption }: { imgs: [Img, Img]; caption?: string }) {
+  return (
+    <figure className="brk pair">
+      <div>
+        {imgs.map((im) => (
+          <Image key={im.src} src={im.src} alt={im.alt} width={900} height={1125} sizes="(max-width:700px) 92vw, 680px" />
+        ))}
+      </div>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
 /** Full-bleed image filling a positioned parent. */
 export function Fill({ img, sizes = "100vw", priority, position }: { img: Img; sizes?: string; priority?: boolean; position?: string }) {
   return <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} style={position ? { objectPosition: position } : undefined} />;
@@ -113,10 +127,10 @@ export function Band({ children, top = true, className = "" }: { children: React
   );
 }
 
-export function Figure({ img, caption }: { img: Img; caption?: string }) {
+export function Figure({ img, caption, position }: { img: Img; caption?: string; position?: string }) {
   return (
     <figure className="brk">
-      <Image src={img.src} alt={img.alt} width={1600} height={900} sizes="(max-width:1400px) 92vw, 1360px" />
+      <Image src={img.src} alt={img.alt} width={1600} height={900} sizes="(max-width:1400px) 92vw, 1360px" style={position ? { objectPosition: position } : undefined} />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

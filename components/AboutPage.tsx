@@ -1,10 +1,10 @@
 import pages from "@/lib/pages.json";
 import type { Img } from "@/lib/types";
-import { Band, Figure, PageHero, SubNav, SupportCard, TCard } from "./blocks";
+import { Band, Figure, FigurePair, PageHero, SubNav, SupportCard, TCard } from "./blocks";
 
 type Slug = keyof typeof pages;
 
-const CONFIG: Record<Slug, { title: string; crumb: string; hero: Img; caption: string; position?: string; figure: Img; figureCaption: string; teaser: string }> = {
+const CONFIG: Record<Slug, { title: string; crumb: string; hero: Img; caption: string; position?: string; figure: Img; figureCaption: string; pair?: [Img, Img]; figurePosition?: string; teaser: string }> = {
   "about-us": {
     title: "About Us",
     crumb: "About",
@@ -17,19 +17,24 @@ const CONFIG: Record<Slug, { title: string; crumb: string; hero: Img; caption: s
   "our-mission": {
     title: "Our Mission",
     crumb: "About",
-    hero: { src: "/img/s180.jpg", alt: "Neighbours of all ages seated on the lawn before a community concert" },
-    caption: "Community concert, HAR Creative Week 2026",
-    figure: { src: "/img/s52.jpg", alt: "Found objects and plants arranged on fabric for a cyanotype print" },
-    figureCaption: "Preparing a cyanotype print, HAR Creative Week 2026",
+    hero: { src: "/img/m-guqin.jpg", alt: "A guqin player performing to an audience" },
+    caption: "",
+    figure: { src: "/img/m-tea.jpg", alt: "Two porcelain tea cups on a dark table" },
+    figureCaption: "",
+    figurePosition: "50% 42%",
     teaser: "Our charitable purposes",
   },
   "our-vision": {
     title: "Vision & Values",
     crumb: "About",
-    hero: { src: "/img/s110.jpg", alt: "Paintings of soaring birds in the 2026 group exhibition" },
-    caption: "Group exhibition, HAR Creative Week 2026",
-    figure: { src: "/img/painting.jpg", alt: "Painting from the 2026 group exhibition: a girl holding a glowing flower in tall grass" },
-    figureCaption: "Work from the 2026 group exhibition, Diaspora & Reunion",
+    hero: { src: "/img/c-making.jpg", alt: "Two participants sketching a design among leaves and found objects" },
+    caption: "Cyanotype workshop, HAR Creative Week 2026",
+    figure: { src: "/img/c-group.jpg", alt: "Four young participants with the everyday objects they brought to print" },
+    figureCaption: "Participants at HAR Creative Week 2026",
+    pair: [
+      { src: "/img/c-group.jpg", alt: "Four young participants with the everyday objects they brought to print" },
+      { src: "/img/c-family-tree.jpg", alt: "Three generations of a family by a tree in the garden" },
+    ],
     teaser: "What guides our work",
   },
   harbookclub: {
@@ -56,14 +61,14 @@ export function AboutPage({ slug }: { slug: Slug }) {
   const others = (Object.keys(CONFIG) as Slug[]).filter((k) => k !== slug).slice(0, 3);
   return (
     <>
-      <PageHero img={c.hero} title={c.title} crumb={c.crumb} caption={c.caption} position={c.position} />
+      <PageHero img={c.hero} title={c.title} crumb={c.crumb} caption={c.caption || undefined} position={c.position} />
       <SubNav current={`/${slug}`} />
       <Band>
         <p className="statement acc">{lede}</p>
       </Band>
       <Band top={false}>
         <div className="prose col" dangerouslySetInnerHTML={{ __html: blocks[0] }} />
-        <Figure img={c.figure} caption={c.figureCaption} />
+        {c.pair ? <FigurePair imgs={c.pair} caption={c.figureCaption} /> : <Figure img={c.figure} caption={c.figureCaption || undefined} position={c.figurePosition} />}
         {blocks[1] && <div className="prose col" dangerouslySetInnerHTML={{ __html: blocks[1] }} />}
       </Band>
       <Band top={false}>

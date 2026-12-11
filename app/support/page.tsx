@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Support() {
   return (
     <>
-      <PageHero img={{ src: "/img/h39.jpg", alt: "A participant in the garden during HAR Creative Week" }} title="Support the Foundation" crumb="Get involved" caption="HAR Creative Week 2026" position="50% 35%" short />
+      <PageHero img={{ src: "/img/c-together.jpg", alt: "Two friends arm in arm watching the outdoor concert" }} title="Support the Foundation" crumb="Get involved" caption="HOPE outdoor concert, HAR Creative Week 2026" position="50% 40%" short />
       <section className="band">
         <div className="wrap give">
           <div>

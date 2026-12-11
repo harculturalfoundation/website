@@ -352,3 +352,6 @@ input:focus,textarea:focus,select:focus,.pill:focus-visible,a:focus-visible,butt
 .bcopen .visitdl dt{color:var(--black)}
 .bcopen .visitdl dd{color:#4a4640}
 .bcopen{text-align:left}
+.brk.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
+.brk.pair img{aspect-ratio:4/5}
+@media(max-width:600px){.brk.pair>div{grid-template-columns:1fr}}

@@ -10,15 +10,13 @@ type Slide =
 
 const SLIDES: Slide[] = [
   { kind: "video", src: "/video/hero.mp4", poster: "/img/hero-poster.jpg", cap: "Cyanotype workshop, HAR Creative Week 2026" },
-  { kind: "image", src: "/img/s89.jpg", alt: "Participants hold up their cyanotype prints in the garden", cap: "Cyanotype prints in the garden, HAR Creative Week 2026" },
+  { kind: "image", src: "/img/c-stage.jpg", alt: "Two musicians performing on the outdoor stage", cap: "HOPE outdoor concert, HAR Creative Week 2026" },
   { kind: "image", src: "/img/o28.jpg", alt: "An audience listening to live music at HAR Book Club", cap: "Music at HAR Book Club" },
-  { kind: "image", src: "/img/s186.jpg", alt: "Musicians performing on an outdoor stage", cap: "Outdoor concert, HAR Creative Week 2026" },
+  { kind: "image", src: "/img/c-audience.jpg", alt: "Neighbours of all ages gathered on the lawn for the concert", cap: "On the lawn at the HOPE concert, HAR Creative Week 2026" },
   { kind: "video", src: "/video/print.mp4", cap: "Making a shared print, HAR Creative Week 2026" },
+  { kind: "image", src: "/img/c-exhibition.jpg", alt: "A visitor talks about the portraits in the group exhibition", cap: "Group exhibition, HAR Creative Week 2026" },
   { kind: "image", src: "/img/s76.jpg", alt: "Cyanotype prints laid out to develop beside a brick wall", cap: "Cyanotype prints developing, HAR Creative Week 2026" },
-  { kind: "image", src: "/img/o20.jpg", alt: "Participants at work during a printmaking workshop", cap: "Printmaking workshop at HAR Book Club" },
-  { kind: "image", src: "/img/s110.jpg", alt: "Paintings of birds hung in the exhibition", cap: "Exhibition, HAR Creative Week 2026" },
-  { kind: "image", src: "/img/s180.jpg", alt: "An audience seated on the lawn before a concert", cap: "On the lawn, HAR Creative Week 2026" },
-  { kind: "image", src: "/img/o33.jpg", alt: "Participants laying out cyanotype prints on the lawn", cap: "Cyanotype printing on the lawn at HAR Book Club" },
+  { kind: "image", src: "/img/c-family-print.jpg", alt: "Three generations of a family with the cyanotype print they made", cap: "A family with their cyanotype print, HAR Creative Week 2026" },
 ];
 
 const IMAGE_MS = 6000;
