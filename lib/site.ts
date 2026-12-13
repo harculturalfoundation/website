@@ -1,3 +1,5 @@
+import type { Lang } from "./i18n";
+
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.harfoundation.org.au";
 export const CW_URL = "https://www.harcreativeweek.com/";
 export const EMAIL = "info@harfoundation.org.au";
@@ -10,17 +12,19 @@ export const ABN = "62 693 799 183";
 export const DONATE_URL_ONCE = process.env.NEXT_PUBLIC_DONATE_URL_ONCE || "";
 export const DONATE_URL_MONTHLY = process.env.NEXT_PUBLIC_DONATE_URL_MONTHLY || "";
 
-/** Official ACNC Registered Charity Tick, downloaded by the foundation from the ACNC Charity Portal. */
-export const ACNC_TICK = process.env.NEXT_PUBLIC_ACNC_TICK_SRC || "";
+/** Official ACNC Registered Charity Tick, supplied by the foundation. Show unaltered and link to the register. */
+export const ACNC_TICK = "/img/acnc-tick.png";
 export const ACNC_REGISTER_URL = "https://www.acnc.gov.au/charity/charities?search=62693799183";
 
 const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-export function splitDate(iso: string) {
+export function splitDate(iso: string, lang: Lang = "en") {
   const [y, m, d] = iso.split("-");
+  if (lang === "zh") return { y, m: `${+m}月`, d };
   return { y, m: M[+m - 1], d };
 }
-export function longDate(iso: string) {
+export function longDate(iso: string, lang: Lang = "en") {
   const [y, m, d] = iso.split("-");
+  if (lang === "zh") return `${y}年${+m}月${+d}日`;
   return `${+d} ${MF[+m - 1]} ${y}`;
 }

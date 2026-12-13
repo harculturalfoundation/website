@@ -31,7 +31,6 @@ Without any environment variables the site runs on built-in content (`lib/seed.t
 | Sanity | Events and Journal editing | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET` |
 | Stripe Payment Links | Donations with automatic tax receipts | `NEXT_PUBLIC_DONATE_URL_ONCE`, `NEXT_PUBLIC_DONATE_URL_MONTHLY` |
 | Resend | Contact form and newsletter emails | `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` |
-| ACNC | Registered Charity Tick (download from the ACNC Charity Portal into `public/`) | `NEXT_PUBLIC_ACNC_TICK_SRC` |
 
 ### Sanity setup (once)
 
@@ -50,9 +49,12 @@ Then in sanity.io/manage → API: add the site’s domain under CORS origins, an
 
 Push this folder to a GitHub repository, import it at vercel.com/new, add the environment variables, then point `harfoundation.org.au` at Vercel (Settings → Domains).
 
+## Chinese version
+
+Every page also exists at `/zh/…`. Page text sits side by side as `t("English", "中文")` in `views/` and `components/`; the long About texts are in `lib/pages.json` and `lib/pages.zh.json`. In Sanity, fill in the 中文 tab; empty fields show the English.
+
 ## Not done yet
 
-- Chinese version: the EN/中文 switch currently shows a “coming soon” notice.
-- Governance reports: add entries to `REPORTS` in `app/governance/page.tsx` once supplied.
+- Governance reports: add entries to `REPORTS` in `views/Governance.tsx` once supplied.
 - Privacy statement page.
 - Helvetica web-font licence (Helvetica Now / Neue Haas). Without it, Windows shows Arial.

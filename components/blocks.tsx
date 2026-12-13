@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { pick, to, type Lang } from "@/lib/i18n";
 import type { Img } from "@/lib/types";
 
 /** Two portrait photos side by side. */
@@ -22,13 +23,13 @@ export function Fill({ img, sizes = "100vw", priority, position }: { img: Img; s
   return <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} style={position ? { objectPosition: position } : undefined} />;
 }
 
-export function PageHero({ img, title, crumb, caption, position, short }: { img: Img; title: string; crumb: ReactNode; caption?: string; position?: string; short?: boolean }) {
+export function PageHero({ lang, img, title, crumb, caption, position, short }: { lang: Lang; img: Img; title: string; crumb: ReactNode; caption?: string; position?: string; short?: boolean }) {
   return (
     <section className="phero" style={short ? { height: "min(62svh,600px)" } : undefined}>
       <Fill img={img} priority position={position} />
       <div className="in">
         <p className="crumb">
-          <Link href="/">Home</Link> / {crumb}
+          <Link href={to(lang, "/")}>{pick(lang)("Home", "首页")}</Link> / {crumb}
         </p>
         <h1>{title}</h1>
       </div>
@@ -37,12 +38,12 @@ export function PageHero({ img, title, crumb, caption, position, short }: { img:
   );
 }
 
-export function PageTitle({ title, crumb, lede }: { title: string; crumb: ReactNode; lede?: ReactNode }) {
+export function PageTitle({ lang, title, crumb, lede }: { lang: Lang; title: string; crumb: ReactNode; lede?: ReactNode }) {
   return (
     <section className="ptitle">
       <div className="wrap">
         <p className="crumb">
-          <Link href="/">Home</Link> / {crumb}
+          <Link href={to(lang, "/")}>{pick(lang)("Home", "首页")}</Link> / {crumb}
         </p>
         <h1>{title}</h1>
         {lede && <p className="lede">{lede}</p>}
@@ -52,19 +53,20 @@ export function PageTitle({ title, crumb, lede }: { title: string; crumb: ReactN
 }
 
 const ABOUT_NAV = [
-  ["/about-us", "About Us"],
-  ["/our-mission", "Our Mission"],
-  ["/our-vision", "Vision & Values"],
-  ["/harbookclub", "HAR Book Club"],
-  ["/governance", "Governance"],
+  ["/about-us", "About Us", "关于我们"],
+  ["/our-mission", "Our Mission", "我们的使命"],
+  ["/our-vision", "Vision & Values", "愿景与价值观"],
+  ["/harbookclub", "HAR Book Club", "山书坊"],
+  ["/governance", "Governance", "治理与公开信息"],
 ] as const;
 
-export function SubNav({ current }: { current: string }) {
+export function SubNav({ lang, current }: { lang: Lang; current: string }) {
+  const t = pick(lang);
   return (
-    <nav className="subnav" aria-label="About HAR">
-      {ABOUT_NAV.map(([href, label]) => (
-        <Link key={href} href={href} aria-current={href === current ? "page" : undefined}>
-          {label}
+    <nav className="subnav" aria-label={t("About HAR", "关于 HAR")}>
+      {ABOUT_NAV.map(([href, en, zh]) => (
+        <Link key={href} href={to(lang, href)} aria-current={href === current ? "page" : undefined}>
+          {t(en, zh)}
         </Link>
       ))}
     </nav>
@@ -102,17 +104,18 @@ export function Story({ href, img, title, small, chip }: { href: string; img: Im
   );
 }
 
-export function SupportCard({ title = "Support the Foundation" }: { title?: string }) {
+export function SupportCard({ lang, title }: { lang: Lang; title?: string }) {
+  const t = pick(lang);
   return (
     <div className="fcard">
       <div className="im">
-        <Fill img={{ src: "/img/h74.jpg", alt: "A family at the Creative Week cyanotype workshop" }} sizes="(max-width:900px) 100vw, 540px" position="40% 40%" />
+        <Fill img={{ src: "/img/h74.jpg", alt: t("A family at the Creative Week cyanotype workshop", "一家人参加创意文化周的蓝晒工作坊") }} sizes="(max-width:900px) 100vw, 540px" position="40% 40%" />
       </div>
       <div className="tx">
-        <h2>{title}</h2>
-        <p>HAR Cultural Foundation Ltd is endorsed as a Deductible Gift Recipient. Donations of $2 or more are tax deductible in Australia.</p>
+        <h2>{title ?? t("Support the Foundation", "支持基金会")}</h2>
+        <p>{t("HAR Cultural Foundation Ltd is endorsed as a Deductible Gift Recipient. Donations of $2 or more are tax deductible in Australia.", "HAR 文化基金会是经认可的可抵税捐赠接收机构（DGR）。在澳大利亚，2 澳元或以上的捐款可抵扣税款。")}</p>
         <p style={{ marginTop: 12 }}>
-          <Link className="pill" href="/support">Discover ways to support</Link>
+          <Link className="pill" href={to(lang, "/support")}>{t("Discover ways to support", "了解支持方式")}</Link>
         </p>
       </div>
     </div>

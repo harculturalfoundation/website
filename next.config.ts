@@ -3,8 +3,19 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: { globalNotFound: true },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+  },
+  // Keep the *.vercel.app test address out of search results; the real domain is unaffected
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
   },
   // Old Squarespace URLs that may be linked from elsewhere
   async redirects() {

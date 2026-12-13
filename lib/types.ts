@@ -4,7 +4,7 @@ export const CATEGORIES = ["Reading", "Talk", "Exhibition", "Workshop", "Music"]
 export type Category = (typeof CATEGORIES)[number];
 
 /** An image is either a local file under /public or a resolved CMS URL. */
-export type Img = { src: string; alt: string };
+export type Img = { src: string; alt: string; altZh?: string };
 
 export type EventItem = {
   slug: string;
@@ -21,6 +21,11 @@ export type EventItem = {
   /** When set, the listing links out (e.g. harcreativeweek.com) instead of to a detail page */
   externalUrl?: string;
   body?: PortableTextBlock[];
+  /** Chinese versions. Anything left empty falls back to the fields above. */
+  titleZh?: string;
+  whenZh?: string;
+  summaryZh?: string;
+  bodyZh?: PortableTextBlock[];
 };
 
 export type Post = {
@@ -33,4 +38,7 @@ export type Post = {
   author?: string;
   readMinutes?: number;
   body?: PortableTextBlock[];
+  titleZh?: string;
+  excerptZh?: string;
+  bodyZh?: PortableTextBlock[];
 };

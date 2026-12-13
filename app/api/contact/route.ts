@@ -1,3 +1,4 @@
+import { pick } from "@/lib/i18n";
 import { EMAIL } from "@/lib/site";
 
 /**
@@ -17,12 +18,14 @@ export async function POST(req: Request) {
     return Response.json({ message: "Invalid request." }, { status: 400 });
   }
 
+  const t = pick(body.lang === "zh" ? "zh" : "en");
+
   // Honeypot: real people leave this empty
   if (clean(body.website, 200)) return Response.json({ ok: true });
 
   const kind = body.kind === "newsletter" ? "newsletter" : "contact";
   const email = clean(body.email, 200);
-  if (!isEmail(email)) return Response.json({ message: "Please enter a valid email address." }, { status: 400 });
+  if (!isEmail(email)) return Response.json({ message: t("Please enter a valid email address.", "请输入有效的电邮地址。") }, { status: 400 });
 
   const first = clean(body.firstName, 100);
   const last = clean(body.lastName, 100);
@@ -30,13 +33,13 @@ export async function POST(req: Request) {
   const message = clean(body.message, 5000);
   const newsletter = body.newsletter === true;
   if (kind === "contact" && (!first || !last || !message)) {
-    return Response.json({ message: "Please fill in your name and message." }, { status: 400 });
+    return Response.json({ message: t("Please fill in your name and message.", "请填写姓名与留言。") }, { status: 400 });
   }
 
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     return Response.json(
-      { message: `Online messages aren’t switched on yet. Please email ${EMAIL}.` },
+      { message: t(`Online messages aren’t switched on yet. Please email ${EMAIL}.`, `在线留言尚未开通，请发送电邮至 ${EMAIL}。`) },
       { status: 503 },
     );
   }
@@ -58,6 +61,6 @@ export async function POST(req: Request) {
     }),
   });
 
-  if (!res.ok) return Response.json({ message: `Sorry, that didn’t send. Please email ${EMAIL}.` }, { status: 502 });
+  if (!res.ok) return Response.json({ message: t(`Sorry, that didn’t send. Please email ${EMAIL}.`, `抱歉，未能发送。请发送电邮至 ${EMAIL}。`) }, { status: 502 });
   return Response.json({ ok: true });
 }

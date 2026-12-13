@@ -57,9 +57,8 @@ p{margin:0 0 1em}
 .ddm a small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .ddm a:hover{background:#262625}
 .lang{display:inline-flex;gap:2px;font-size:13px;flex:none}
-.lang button{white-space:nowrap}
-.lang button{background:none;border:0;color:var(--ink);font:inherit;font-weight:500;padding:4px 8px;cursor:pointer;min-height:32px;opacity:.55}
-.lang button[aria-pressed=true]{opacity:1;box-shadow:inset 0 -1px 0 currentColor}
+.lang a{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;color:var(--ink);font:inherit;font-weight:500;padding:4px 8px;cursor:pointer;min-height:32px;opacity:.55}
+.lang a[aria-current=true]{opacity:1;box-shadow:inset 0 -1px 0 currentColor}
 .burger{display:none;flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 .burger span{display:block;width:16px;height:1.5px;background:currentColor;margin:4px auto}
 .sheet{position:fixed;inset:0;background:var(--bg);z-index:40;padding:20px var(--pad);display:none;overflow:auto}
@@ -68,9 +67,7 @@ p{margin:0 0 1em}
 .sheet .grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
 .sheet h4{font-size:14px;color:var(--acc);font-weight:500;margin-bottom:12px}
 .sheet a{display:block;font-size:28px;font-weight:500;text-decoration:none;padding:4px 0;letter-spacing:-.015em}
-.zhnote{display:none;background:var(--acc);color:var(--acc-ink);text-align:center;font-size:14px;padding:10px 16px}
-html[lang=zh-Hans] .zhnote{display:block}
-.proto-unused{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:#2a2927;color:var(--ink);font-size:12.5px;padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+html[lang=zh-Hans] .proto-unused{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:#2a2927;color:var(--ink);font-size:12.5px;padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .proto a{font-weight:500}
 
 /* cards */
@@ -168,7 +165,7 @@ input:focus,textarea:focus,select:focus,.pill:focus-visible,a:focus-visible,butt
 .soc{display:flex;gap:8px}
 .soc a{width:36px;height:36px;border-radius:50%;background:var(--cream);color:#000;display:grid;place-items:center;text-decoration:none;font-size:12px;font-weight:700}
 .tick{display:flex;align-items:center;gap:12px;font-size:12px;line-height:1.35;color:#b7b2a9}
-.tick .slot{width:64px;height:64px;border-radius:50%;border:1px solid #4a4946;display:grid;place-items:center;text-align:center;font-size:9.5px;line-height:1.15;color:#8f8a82;flex:none}
+.tick img{width:96px;height:96px;flex:none}
 .legal{max-width:1360px;margin:44px auto 0;display:flex;gap:10px 24px;flex-wrap:wrap;font-size:12.5px;color:#8f8a82}
 .legal a{text-decoration:none}
 .legal .sp{flex:1}
@@ -355,3 +352,16 @@ input:focus,textarea:focus,select:focus,.pill:focus-visible,a:focus-visible,butt
 .brk.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
 .brk.pair img{aspect-ratio:4/5}
 @media(max-width:600px){.brk.pair>div{grid-template-columns:1fr}}
+/* Chinese: PingFang / system CJK faces, no negative tracking, looser leading, fuller measure */
+:lang(zh-Hans) body{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75}
+:lang(zh-Hans) :is(h1,h2,h3,h4,.statement,.hrs,.big,.display){letter-spacing:.01em;line-height:1.28;line-break:strict}
+:lang(zh-Hans) .statement{word-break:keep-all;overflow-wrap:anywhere}
+:lang(zh-Hans) .statement{font-size:clamp(26px,3.2vw,46px);line-height:1.5;max-width:22em}
+:lang(zh-Hans) .subnav+.band .statement{font-size:clamp(24px,2.7vw,38px);max-width:24em;line-height:1.55}
+:lang(zh-Hans) .hero h1{font-size:clamp(34px,4.6vw,68px);max-width:16em;line-height:1.25}
+:lang(zh-Hans) :is(.phero,.ptitle) h1{font-size:clamp(42px,5.4vw,80px)}
+:lang(zh-Hans) .prose{font-size:18px;line-height:1.9}
+:lang(zh-Hans) .lede{line-height:1.75}
+.news button{white-space:nowrap;flex:none}
+@media(max-width:420px){.mast .wrap{gap:12px}.mast .brand svg{height:26px}.lang a{padding:4px 6px}}
+.visitdl dd{overflow-wrap:anywhere}

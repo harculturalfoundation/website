@@ -38,35 +38,3 @@ export function useScrolledPast(y: number): boolean {
     () => false,
   );
 }
-
-type Lang = "en" | "zh";
-const LANG_EVENT = "har-lang";
-
-/** Interface language preference, persisted in localStorage. */
-export function useLang(): [Lang, (l: Lang) => void] {
-  const lang = useSyncExternalStore(
-    (cb) => {
-      window.addEventListener(LANG_EVENT, cb);
-      window.addEventListener("storage", cb);
-      return () => {
-        window.removeEventListener(LANG_EVENT, cb);
-        window.removeEventListener("storage", cb);
-      };
-    },
-    (): Lang => {
-      try {
-        return localStorage.getItem("har-lang") === "zh" ? "zh" : "en";
-      } catch {
-        return "en";
-      }
-    },
-    (): Lang => "en",
-  );
-  const set = (l: Lang) => {
-    try {
-      localStorage.setItem("har-lang", l);
-    } catch {}
-    window.dispatchEvent(new Event(LANG_EVENT));
-  };
-  return [lang, set];
-}
