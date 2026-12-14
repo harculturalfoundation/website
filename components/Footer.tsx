@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { ABN, ACNC_REGISTER_URL, ACNC_TICK, CW_URL, EMAIL, FACEBOOK, INSTAGRAM } from "@/lib/site";
+import { ABN, ACNC_REGISTER_URL, ACNC_TICK, CW_URL, EMAIL } from "@/lib/site";
 import { Newsletter } from "./Newsletter";
 import { pick, to, type Lang } from "@/lib/i18n";
 
@@ -72,14 +72,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <h4>{t("Get the latest from HAR", "获取 HAR 最新消息")}</h4>
             <Newsletter lang={lang} />
           </div>
-          <div>
-            <h4>{t("Social media", "社交媒体")}</h4>
-            <div className="soc">
-              <a href={INSTAGRAM} aria-label="Instagram">IG</a>
-              <a href={FACEBOOK} aria-label="Facebook">f</a>
-            </div>
-          </div>
-          <div style={{ gridColumn: "span 2" }}>
+          <div className="charity">
             <h4>{t("Registered charity", "注册慈善机构")}</h4>
             <div className="tick">
               <a href={ACNC_REGISTER_URL} target="_blank" rel="noopener" aria-label={t("View our listing on the ACNC Charity Register", "在 ACNC 慈善机构登记册上查看我们的资料")}>
@@ -90,7 +83,9 @@ export function Footer({ lang }: { lang: Lang }) {
                 <br />
                 已注册为澳大利亚慈善与非营利委员会（ACNC）慈善机构
                 <br />
-                {t("Deductible Gift Recipient", "可抵税捐赠接收机构（DGR）")} · ABN {ABN}
+                {t("Deductible Gift Recipient: HAR Public Library (known as HAR Book Club)", "可抵税捐赠接收资格（DGR）：HAR Public Library（即山书坊 HAR Book Club）")}
+                <br />
+                ABN {ABN}
               </span>
             </div>
           </div>

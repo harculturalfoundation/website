@@ -118,7 +118,7 @@ export function SupportCard({ lang, title, img }: { lang: Lang; title?: string; 
       </div>
       <div className="tx">
         <h2><Words lang={lang}>{title ?? t("Support the Foundation", "支持基金会")}</Words></h2>
-        <p>{t("HAR Cultural Foundation Ltd is endorsed as a Deductible Gift Recipient. Donations of $2 or more are tax deductible in Australia.", "HAR 文化基金会是经认可的可抵税捐赠接收机构（DGR）。在澳大利亚，2 澳元或以上的捐款可抵扣税款。")}</p>
+        <p>{t("HAR Cultural Foundation Ltd is endorsed as a Deductible Gift Recipient for HAR Public Library, known as HAR Book Club. Gifts of $2 or more to the library are tax deductible in Australia.", "HAR 文化基金会旗下的 HAR Public Library（即山书坊 HAR Book Club）具有可抵税捐赠接收资格（DGR）。在澳大利亚，捐给该图书馆 2 澳元或以上的款项可抵扣税款。")}</p>
         <p style={{ marginTop: 12 }}>
           <Link className="pill" href={to(lang, "/support")}>{t("Discover ways to support", "了解支持方式")}</Link>
         </p>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EMAIL, FACEBOOK, INSTAGRAM, MAPS } from "@/lib/site";
+import { EMAIL, MAPS } from "@/lib/site";
 import { PageHero } from "@/components/blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { alternates, pick, type Lang } from "@/lib/i18n";
@@ -29,7 +29,6 @@ export function ContactView({ lang }: { lang: Lang }) {
               <dt>{t("By train", "火车")}</dt><dd>{t("Five minutes’ walk from Box Hill Station, straight down Oxford Street.", "从 Box Hill 火车站沿 Oxford Street 直行，步行五分钟即到。")}</dd>
               <dt>{t("By car", "自驾")}</dt><dd>{t("No on-site parking; street parking is limited.", "现场不设停车位，路边车位有限。")}</dd>
               <dt>{t("Email", "电邮")}</dt><dd><a className="tlink" href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
-              <dt>{t("Social", "社交媒体")}</dt><dd><a className="tlink" href={INSTAGRAM}>Instagram @harbookclub</a> · <a className="tlink" href={FACEBOOK}>Facebook</a></dd>
             </dl>
             <p style={{ marginTop: 28 }}><a className="pill solid ext" href={MAPS} target="_blank" rel="noopener">{t("Open in Google Maps", "在 Google 地图中打开")}</a></p>
           </div>

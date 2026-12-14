@@ -36,7 +36,7 @@ export function GovernanceView({ lang }: { lang: Lang }) {
                 <tr><th>ABN</th><td>{ABN}</td></tr>
                 <tr><th>{t("Established", "成立日期")}</th><td>{t("17 December 2025", "2025 年 12 月 17 日")}</td></tr>
                 <tr><th>{t("Charity registration", "慈善注册")}</th><td>{t("Registered Charity with the Australian Charities and Not-for-profits Commission (ACNC)", "已注册为澳大利亚慈善与非营利委员会（ACNC）慈善机构")}</td></tr>
-                <tr><th>{t("Tax status", "税务资格")}</th><td>{t("Endorsed Deductible Gift Recipient (DGR). Donations of $2 or more are tax deductible.", "经认可的可抵税捐赠接收机构（DGR）。2 澳元或以上的捐款可抵扣税款。")}</td></tr>
+                <tr><th>{t("Tax status", "税务资格")}</th><td>{t("Endorsed as a Deductible Gift Recipient (DGR) for the operation of HAR Public Library (known as HAR Book Club). Gifts of $2 or more to the library are tax deductible.", "就营运 HAR Public Library（即山书坊 HAR Book Club）具有可抵税捐赠接收资格（DGR）。捐给该图书馆 2 澳元或以上的款项可抵扣税款。")}</td></tr>
                 <tr><th>{t("Charitable purposes", "慈善宗旨")}</th><td>{t("Advancing Social or Public Welfare; Advancing Culture.", "增进社会或公共福利；推动文化发展。")} <Link className="tlink" href={to(lang, "/our-mission")}>{t("Our Mission", "我们的使命")}</Link></td></tr>
                 <tr><th>{t("Address", "地址")}</th><td>2–6 Oxford Street, Box Hill VIC 3128</td></tr>
                 <tr><th>{t("Contact", "联系")}</th><td><a className="tlink" href={`mailto:${EMAIL}`}>{EMAIL}</a></td></tr>

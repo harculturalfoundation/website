@@ -5,14 +5,14 @@ import { pick, type Lang } from "@/lib/i18n";
 import { DONATE_URL_MONTHLY, DONATE_URL_ONCE, EMAIL } from "@/lib/site";
 
 const IMPACT: Record<number, [en: string, zh: string]> = {
-  25: ["Covers reading materials for a week of the reading circle.", "可支付读书小组一周的阅读材料。"],
-  50: ["Helps keep the reading room open, free, for a day.", "帮助阅览室免费开放一天。"],
-  100: ["Supports a public talk: venue, speaker and printed materials.", "支持一场公开讲座：场地、讲者与印刷资料。"],
-  250: ["Contributes to an artist’s presentation at HAR Creative Week.", "资助一位艺术家在山书坊创意文化周的展示。"],
+  25: ["Helps the library buy books and reading materials.", "帮助图书馆添置书籍与阅读材料。"],
+  50: ["Helps keep the reading room open and free.", "帮助阅览室持续免费开放。"],
+  100: ["Supports reading groups at the library.", "支持图书馆的读书小组。"],
+  250: ["Helps grow the library’s collection.", "帮助图书馆扩充藏书。"],
 };
 const ANY_GIFT: [en: string, zh: string] = [
-  "Every gift supports free reading, culture and community programs.",
-  "每一份捐款都在支持免费的阅读、文化与社区项目。",
+  "Every gift supports the library’s free reading room.",
+  "每一份捐款都在支持图书馆的免费阅览室。",
 ];
 
 /**
@@ -72,7 +72,7 @@ export function DonateForm({ lang }: { lang: Lang }) {
         {freq === "month" ? t(`Give $${amt || 0} monthly`, `每月捐款 $${amt || 0}`) : t(`Give $${amt || 0}`, `捐款 $${amt || 0}`)}
       </button>
       <p className="sample" role="status" style={{ margin: "12px 0 0" }}>
-        {msg || t("Donations of $2 or more are tax deductible. Your receipt is emailed by our payment provider.", "2 澳元或以上的捐款可抵扣税款。收据将由我们的支付服务商以电邮发送。")}
+        {msg || t("Your gift goes to HAR Public Library, known as HAR Book Club. Gifts of $2 or more are tax deductible.", "您的捐款将用于 HAR Public Library（即山书坊）。2 澳元或以上的捐款可抵扣税款。")}
       </p>
     </form>
   );

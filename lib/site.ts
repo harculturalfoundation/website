@@ -3,8 +3,6 @@ import type { Lang } from "./i18n";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.harfoundation.org.au";
 export const CW_URL = "https://www.harcreativeweek.com/";
 export const EMAIL = "info@harfoundation.org.au";
-export const INSTAGRAM = "http://instagram.com/harbookclub";
-export const FACEBOOK = "https://www.facebook.com/profile.php?id=61586403814641";
 export const MAPS = "https://maps.app.goo.gl/WcESRbU1TuUBxG258";
 export const ABN = "62 693 799 183";
 
