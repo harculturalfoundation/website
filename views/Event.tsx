@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEvent } from "@/lib/content";
-import { alternates, category, pick, to, type Lang } from "@/lib/i18n";
+import { category, pick, to, type Lang } from "@/lib/i18n";
+import { breadcrumbLd, pageMeta, share } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { longDate } from "@/lib/site";
 import { Band, PageHero, PageTitle, SupportCard } from "@/components/blocks";
 import { RichText } from "@/components/RichText";
@@ -10,7 +12,7 @@ import { RichText } from "@/components/RichText";
 export async function eventMeta(lang: Lang, slug: string): Promise<Metadata> {
   const e = await getEvent(slug, lang);
   if (!e) return {};
-  return { title: e.title, description: e.summary || e.when, openGraph: e.image ? { images: [e.image.src] } : undefined, alternates: alternates(lang, `/whats-on/${slug}`) };
+  return pageMeta({ lang, path: `/whats-on/${slug}`, title: e.title, description: e.summary || e.when, image: e.image ?? share(lang).events });
 }
 
 export async function EventView({ lang, slug }: { lang: Lang; slug: string }) {
@@ -20,6 +22,7 @@ export async function EventView({ lang, slug }: { lang: Lang; slug: string }) {
   const crumb = <><Link href={to(lang, "/whats-on")}>{t("What’s On", "活动")}</Link> / {category(lang, e.category)}</>;
   return (
     <>
+      <JsonLd items={[breadcrumbLd(lang, [t("What’s On", "活动"), "/whats-on"], [e.title, `/whats-on/${slug}`])]} />
       {e.image ? <PageHero lang={lang} img={e.image} title={e.title} crumb={crumb} short /> : <PageTitle lang={lang} title={e.title} crumb={crumb} />}
       <Band>
         <div className="col">

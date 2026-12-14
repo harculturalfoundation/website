@@ -4,15 +4,19 @@ import Link from "next/link";
 import { getEvents } from "@/lib/content";
 import { CW_URL } from "@/lib/site";
 import { EventList } from "@/components/EventList";
-import { alternates, pick, to, type Lang } from "@/lib/i18n";
+import { pick, to, type Lang } from "@/lib/i18n";
+import { breadcrumbLd, pageMeta, share } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const whatsOnMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
-  return {
-    title: t("What’s On", "活动"),
-    description: t("Talks, reading groups, exhibitions and gatherings from HAR Cultural Foundation in Box Hill.", "HAR 文化基金会在 Box Hill 举办的讲座、读书小组、展览与聚会。"),
-    alternates: alternates(lang, "/whats-on"),
-  };
+  return pageMeta({
+    lang,
+    path: "/whats-on",
+    title: t("What’s On: Talks, Exhibitions & Concerts", "活动：讲座、展览与音乐会"),
+    description: t("Talks, reading groups, exhibitions and gatherings from HAR Cultural Foundation in Box Hill, Melbourne, including HAR Creative Week.", "HAR 文化基金会在墨尔本 Box Hill 举办的讲座、读书小组、展览与聚会，包括山书坊创意文化周。"),
+    image: share(lang).events,
+  });
 };
 
 export async function WhatsOnView({ lang }: { lang: Lang }) {
@@ -20,6 +24,7 @@ export async function WhatsOnView({ lang }: { lang: Lang }) {
   const events = await getEvents(lang);
   return (
     <>
+      <JsonLd items={[breadcrumbLd(lang, [t("What’s On", "活动"), "/whats-on"])]} />
       <section className="ptitle">
         <div className="wrap">
           <p className="crumb"><Link href={to(lang, "/")}>{t("Home", "首页")}</Link> / {t("Programs", "项目")}</p>

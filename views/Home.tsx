@@ -5,7 +5,9 @@ import { CW_URL } from "@/lib/site";
 import { Fill, Story, SupportCard } from "@/components/blocks";
 import { EventRail } from "@/components/HomeClient";
 import { HeroSlides } from "@/components/HeroSlides";
-import { alternates, pick, to, type Lang } from "@/lib/i18n";
+import { organizationLd, pageMeta, websiteLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pick, to, type Lang } from "@/lib/i18n";
 import { Words } from "@/components/Words";
 
 /** Shown in the story wall until six Journal stories are published. Real photographs from HAR Creative Week 2026. */
@@ -18,7 +20,16 @@ const photoWall = (t: ReturnType<typeof pick>) => [
   { src: "/img/h234.jpg", alt: t("Hands at a piano keyboard", "琴键上的双手"), title: t("— music", "— 音乐"), small: t("Rehearsal", "排练") },
 ];
 
-export const homeMeta = (lang: Lang): Metadata => ({ alternates: alternates(lang, "/") });
+export const homeMeta = (lang: Lang): Metadata => {
+  const t = pick(lang);
+  return pageMeta({
+    lang,
+    path: "/",
+    full: true,
+    title: t("HAR Cultural Foundation | Building Belonging Through Culture, Reading, and Community", "HAR 文化基金会｜以文化、阅读与社区，共建归属"),
+    description: t("A not-for-profit advancing public welfare and culture in Australia. Home of HAR Book Club and HAR Creative Week in Box Hill, Melbourne.", "HAR 文化基金会是澳大利亚非营利机构，致力于增进公共福祉与文化发展，旗下有山书坊与山书坊创意文化周，位于墨尔本 Box Hill。"),
+  });
+};
 
 export async function HomeView({ lang }: { lang: Lang }) {
   const t = pick(lang);
@@ -30,6 +41,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
 
   return (
     <>
+      <JsonLd items={[organizationLd(), websiteLd()]} />
       <section className="hero">
         <HeroSlides lang={lang} />
         <div className="in">

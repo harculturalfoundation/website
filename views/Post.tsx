@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, getPosts } from "@/lib/content";
-import { alternates, category, pick, to, type Lang } from "@/lib/i18n";
+import { category, pick, to, type Lang } from "@/lib/i18n";
+import { articleLd, breadcrumbLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { longDate } from "@/lib/site";
 import { Band, TCard } from "@/components/blocks";
 import { RichText } from "@/components/RichText";
@@ -11,7 +13,7 @@ import { RichText } from "@/components/RichText";
 export async function postMeta(lang: Lang, slug: string): Promise<Metadata> {
   const p = await getPost(slug, lang);
   if (!p) return {};
-  return { title: p.title, description: p.excerpt, openGraph: { type: "article", images: [p.image.src] }, alternates: alternates(lang, `/journal/${slug}`) };
+  return pageMeta({ lang, path: `/journal/${slug}`, title: p.title, description: p.excerpt, image: p.image, article: { publishedTime: p.date, authors: p.author ? [p.author] : undefined } });
 }
 
 export async function PostView({ lang, slug }: { lang: Lang; slug: string }) {
@@ -21,6 +23,7 @@ export async function PostView({ lang, slug }: { lang: Lang; slug: string }) {
   const more = (await getPosts(lang)).filter((x) => x.slug !== slug).slice(0, 3);
   return (
     <>
+      <JsonLd items={[breadcrumbLd(lang, [t("Journal", "山书心声"), "/journal"], [p.title, `/journal/${slug}`]), articleLd(lang, p)]} />
       <section className="phead">
         <div className="post">
           <p className="crumb"><Link href={to(lang, "/")}>{t("Home", "首页")}</Link> / <Link href={to(lang, "/journal")}>{t("Journal", "山书心声")}</Link></p>

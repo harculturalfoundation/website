@@ -3,16 +3,23 @@ import Link from "next/link";
 import { getPosts } from "@/lib/content";
 import { longDate } from "@/lib/site";
 import { Band, Fill, PageTitle, Story } from "@/components/blocks";
-import { alternates, category, pick, to, type Lang } from "@/lib/i18n";
+import { category, pick, to, type Lang } from "@/lib/i18n";
+import { breadcrumbLd, pageMeta, share } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const journalMeta = (lang: Lang): Metadata => {
+/** Kept out of search results until the first story is published, so visitors do not land on an empty page. */
+export async function journalMeta(lang: Lang): Promise<Metadata> {
+  const empty = (await getPosts(lang)).length === 0;
   const t = pick(lang);
-  return {
-    title: t("Journal · 山书心声", "山书心声"),
-    description: t("Reading notes, artist conversations and stories from the programs of HAR Cultural Foundation.", "来自 HAR 文化基金会各项目的阅读笔记、艺术家对谈与故事。"),
-    alternates: alternates(lang, "/journal"),
-  };
-};
+  const meta = pageMeta({
+    lang,
+    path: "/journal",
+    title: t("Journal: Reading Notes & Artist Stories", "山书心声：阅读笔记与艺术家故事"),
+    description: t("Reading notes, artist conversations and stories from the programs of HAR Cultural Foundation in Melbourne.", "来自 HAR 文化基金会各项目的阅读笔记、艺术家对谈与故事，记录墨尔本的阅读与文化生活。"),
+    image: share(lang).home,
+  });
+  return empty ? { ...meta, robots: { index: false, follow: true } } : meta;
+}
 
 export async function JournalView({ lang }: { lang: Lang }) {
   const t = pick(lang);
@@ -20,6 +27,7 @@ export async function JournalView({ lang }: { lang: Lang }) {
   const [feat, ...rest] = posts;
   return (
     <>
+      <JsonLd items={[breadcrumbLd(lang, [t("Journal", "山书心声"), "/journal"])]} />
       <PageTitle lang={lang} title={t("Journal", "山书心声")} crumb={t("Programs", "项目")} lede={t("山书心声. Reading notes, artist conversations and stories from the programs of HAR Cultural Foundation.", "来自 HAR 文化基金会各项目的阅读笔记、艺术家对谈与故事。")} />
       <Band top={false}>
         {!feat && (

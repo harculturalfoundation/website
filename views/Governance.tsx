@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ABN, ACNC_REGISTER_URL, EMAIL } from "@/lib/site";
 import { PageTitle, SubNav } from "@/components/blocks";
-import { alternates, pick, to, type Lang } from "@/lib/i18n";
+import { pick, to, type Lang } from "@/lib/i18n";
+import { breadcrumbLd, pageMeta, share } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const governanceMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
-  return {
-    title: t("Governance", "治理与公开信息"),
-    description: t("Registration, tax status and reporting for HAR Cultural Foundation Ltd, a registered charity.", "注册慈善机构 HAR 文化基金会（HAR Cultural Foundation Ltd）的注册、税务资格与报告信息。"),
-    alternates: alternates(lang, "/governance"),
-  };
+  return pageMeta({
+    lang,
+    path: "/governance",
+    title: t("Governance: ABN, Charity & DGR Status", "治理与公开信息：注册慈善机构与 DGR"),
+    description: t("Registration, ABN, tax status and reporting for HAR Cultural Foundation Ltd, a charity registered with the ACNC in Australia.", "澳大利亚注册慈善机构 HAR 文化基金会（HAR Cultural Foundation Ltd）的 ABN、注册、税务资格与报告信息。"),
+    image: share(lang).home,
+  });
 };
 
 /** Annual reports: add { label, href, kind } entries when the documents are supplied (files go in /public/reports). */
@@ -20,6 +24,7 @@ export function GovernanceView({ lang }: { lang: Lang }) {
   const t = pick(lang);
   return (
     <>
+      <JsonLd items={[breadcrumbLd(lang, [t("Governance", "治理与公开信息"), "/governance"])]} />
       <PageTitle
         lang={lang}
         title={t("Governance", "治理与公开信息")}

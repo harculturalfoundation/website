@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import pages from "@/lib/pages.json";
 import pagesZh from "@/lib/pages.zh.json";
-import { alternates, pick, to, type Lang } from "@/lib/i18n";
+import { breadcrumbLd, libraryLd, organizationLd, pageMeta, share } from "@/lib/seo";
+import { JsonLd } from "./JsonLd";
+import { pick, to, type Lang } from "@/lib/i18n";
 import { Words } from "@/components/Words";
 import type { Img } from "@/lib/types";
 import { Band, Figure, FigurePair, PageHero, SubNav, SupportCard, TCard } from "./blocks";
@@ -55,10 +57,33 @@ const config = (t: ReturnType<typeof pick>): Record<Slug, Config> => ({
   },
 });
 
+/** Search titles and descriptions. The headings and text on the pages themselves stay as they were on the old site. */
+const search = (t: ReturnType<typeof pick>): Record<Slug, { title: string; description: string; image: keyof ReturnType<typeof share> }> => ({
+  "about-us": {
+    title: t("About Us: Registered Charity, Melbourne", "关于我们：墨尔本注册慈善机构"),
+    description: t("HAR Cultural Foundation Ltd is an Australian registered charity strengthening communities through reading, culture, education and human connection.", "HAR 文化基金会是澳大利亚注册慈善机构，通过阅读、文化、教育与真诚的人际联结，增进公共福祉，凝聚社区力量。"),
+    image: "home",
+  },
+  "our-mission": {
+    title: t("Our Mission: Reading, Culture & Community", "我们的使命：阅读、文化与社区"),
+    description: t("Meet through reading, grow through culture, and build a community of belonging. The charitable purposes of HAR Cultural Foundation in Melbourne.", "在阅读中相遇，在文化中成长，共建有归属感的社区。了解 HAR 文化基金会在墨尔本的慈善宗旨。"),
+    image: "mission",
+  },
+  "our-vision": {
+    title: t("Vision & Values: Multicultural Belonging", "愿景与价值观：多元文化中的归属"),
+    description: t("We envision a flourishing multicultural community where newly arrived migrants and vulnerable individuals experience belonging, wellbeing and hope.", "我们期盼一个蓬勃发展的多元文化社区，让新移民和弱势人士体会到真正的归属、福祉与希望。"),
+    image: "vision",
+  },
+  harbookclub: {
+    title: t("HAR Book Club: Reading Room in Box Hill", "山书坊 HAR Book Club：Box Hill 阅览室"),
+    description: t("A community library and cultural space in Box Hill, Melbourne, where people from diverse backgrounds gather, read and connect. Free admission.", "山书坊（HAR Book Club）是墨尔本 Box Hill 的社区图书馆与文化空间，邀请不同背景的人们相聚、阅读、彼此联结。免费入场。"),
+    image: "bookclub",
+  },
+});
+
 export function aboutMeta(slug: Slug, lang: Lang): Metadata {
-  const c = config(pick(lang))[slug];
-  const text = lang === "zh" ? pagesZh : pages;
-  return { title: c.title, description: text[slug].lede, openGraph: { images: [c.hero.src] }, alternates: alternates(lang, `/${slug}`) };
+  const { title, description, image } = search(pick(lang))[slug];
+  return pageMeta({ lang, path: `/${slug}`, title, description, image: share(lang)[image] });
 }
 
 /** The four pages carried over from the old site. English text is verbatim from harfoundation.org.au (lib/pages.json); lib/pages.zh.json is its Chinese translation. */
@@ -70,6 +95,7 @@ export function AboutPage({ slug, lang }: { slug: Slug; lang: Lang }) {
   const others = (Object.keys(all) as Slug[]).filter((k) => k !== slug).slice(0, 3);
   return (
     <>
+      <JsonLd items={[breadcrumbLd(lang, [c.title, `/${slug}`]), ...(slug === "harbookclub" ? [libraryLd()] : slug === "about-us" ? [organizationLd()] : [])]} />
       <PageHero lang={lang} img={c.hero} title={c.title} crumb={c.crumb} caption={c.caption || undefined} position={c.position} />
       <SubNav lang={lang} current={`/${slug}`} />
       <Band>

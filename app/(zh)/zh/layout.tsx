@@ -11,12 +11,12 @@ export const metadata: Metadata = {
     template: "%s｜HAR 文化基金会",
   },
   description:
-    "HAR 文化基金会是一家非营利机构，致力于增进澳大利亚的公共福祉与文化发展。旗下有山书坊（HAR Book Club）与山书坊创意文化周，位于墨尔本 Box Hill。",
+    "HAR 文化基金会是澳大利亚非营利机构，致力于增进公共福祉与文化发展，旗下有山书坊与山书坊创意文化周，位于墨尔本 Box Hill。",
   openGraph: {
     type: "website",
     siteName: "HAR 文化基金会",
     locale: "zh_CN",
-    images: [{ url: "/img/hero-poster.jpg", width: 1280, height: 720 }],
+    images: [{ url: "/og/home.jpg", width: 1200, height: 630 }],
   },
 };
 

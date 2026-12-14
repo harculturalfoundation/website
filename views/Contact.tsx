@@ -3,21 +3,26 @@ import { EMAIL, formsReady, MAPS } from "@/lib/site";
 import { PageHero } from "@/components/blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { EmailPrompt } from "@/components/EmailPrompt";
-import { alternates, pick, type Lang } from "@/lib/i18n";
+import { pick, type Lang } from "@/lib/i18n";
+import { breadcrumbLd, libraryLd, pageMeta, share } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const contactMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
-  return {
-    title: t("Visit & contact", "到访与联系"),
-    description: t("HAR Book Club, Rejoice Hall, 2-6 Oxford Street, Box Hill. Open Tuesday to Thursday, 10:00 am – 5:00 pm. Free admission.", "山书坊，Rejoice Hall, 2-6 Oxford Street, Box Hill。周二至周四上午 10:00 – 下午 5:00 开放，免费入场。"),
-    alternates: alternates(lang, "/contact"),
-  };
+  return pageMeta({
+    lang,
+    path: "/contact",
+    title: t("Visit & Contact: Box Hill, Melbourne", "到访与联系：墨尔本 Box Hill"),
+    description: t("Visit HAR Book Club at Rejoice Hall, 2-6 Oxford Street, Box Hill, near Box Hill Station. Open Tuesday to Thursday, 10 am – 5 pm. Free admission.", "山书坊位于 Rejoice Hall, 2-6 Oxford Street, Box Hill，邻近 Box Hill 火车站。周二至周四上午 10:00 – 下午 5:00 开放，免费入场。"),
+    image: share(lang).bookclub,
+  });
 };
 
 export function ContactView({ lang }: { lang: Lang }) {
   const t = pick(lang);
   return (
     <>
+      <JsonLd items={[breadcrumbLd(lang, [t("Visit & contact", "到访与联系"), "/contact"]), libraryLd()]} />
       <PageHero img={{ src: "/img/o22.jpg", alt: t("Rows of bookshelves in the HAR Book Club reading room", "山书坊阅览室里的一排排书架") }} lang={lang} title={t("Visit & contact", "到访与联系")} crumb={t("Visit", "到访")} caption={t("The HAR Book Club reading room", "山书坊阅览室")} position="50% 45%" short />
       <section className="band">
         <div className="wrap cgrid">

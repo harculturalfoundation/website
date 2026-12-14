@@ -4,22 +4,27 @@ import { ABN, DONATE_URL_ONCE } from "@/lib/site";
 import { PageHero } from "@/components/blocks";
 import { DonateForm } from "@/components/DonateForm";
 import { EmailPrompt } from "@/components/EmailPrompt";
-import { alternates, pick, to, type Lang } from "@/lib/i18n";
+import { pick, to, type Lang } from "@/lib/i18n";
+import { breadcrumbLd, pageMeta, share } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { Words } from "@/components/Words";
 
 export const supportMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
-  return {
-    title: t("Support the Foundation", "支持基金会"),
-    description: t("HAR Cultural Foundation Ltd is endorsed as a Deductible Gift Recipient for HAR Public Library, known as HAR Book Club. Gifts of $2 or more to the library are tax deductible in Australia.", "HAR 文化基金会旗下的 HAR Public Library（即山书坊 HAR Book Club）具有可抵税捐赠接收资格（DGR）。在澳大利亚，捐给该图书馆 2 澳元或以上的款项可抵扣税款。"),
-    alternates: alternates(lang, "/support"),
-  };
+  return pageMeta({
+    lang,
+    path: "/support",
+    title: t("Donate & Support: Tax-Deductible Gifts", "捐款与支持：可抵税捐赠"),
+    description: t("Support reading and culture in Melbourne. Gifts of $2 or more to HAR Public Library, known as HAR Book Club, are tax deductible in Australia.", "支持墨尔本的阅读与文化。捐给 HAR Public Library（即山书坊 HAR Book Club）的款项，满 2 澳元即可在澳大利亚抵扣税款。"),
+    image: share(lang).support,
+  });
 };
 
 export function SupportView({ lang }: { lang: Lang }) {
   const t = pick(lang);
   return (
     <>
+      <JsonLd items={[breadcrumbLd(lang, [t("Support the Foundation", "支持基金会"), "/support"])]} />
       <PageHero img={{ src: "/img/c-together.jpg", alt: t("Two friends arm in arm watching the outdoor concert", "两位朋友搭着肩观看户外音乐会") }} lang={lang} title={t("Support the Foundation", "支持基金会")} crumb={t("Get involved", "参与支持")} caption={t("HOPE outdoor concert, HAR Creative Week 2026", "HOPE 草地音乐会，山书坊创意文化周 2026")} position="50% 40%" short />
       <section className="band">
         <div className="wrap give">

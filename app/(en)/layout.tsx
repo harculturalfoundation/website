@@ -7,16 +7,16 @@ import "../globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "HAR Cultural Foundation Ltd | Building Belonging Through Culture, Reading, and Community",
+    default: "HAR Cultural Foundation | Building Belonging Through Culture, Reading, and Community",
     template: "%s | HAR Cultural Foundation",
   },
   description:
-    "HAR Cultural Foundation is a not-for-profit organisation committed to advancing public welfare and culture in Australia. Home of HAR Book Club and HAR Creative Week, Box Hill, Melbourne.",
+    "A not-for-profit advancing public welfare and culture in Australia. Home of HAR Book Club and HAR Creative Week in Box Hill, Melbourne.",
   openGraph: {
     type: "website",
     siteName: "HAR Cultural Foundation",
     locale: "en_AU",
-    images: [{ url: "/img/hero-poster.jpg", width: 1280, height: 720 }],
+    images: [{ url: "/og/home.jpg", width: 1200, height: 630 }],
   },
 };
 
