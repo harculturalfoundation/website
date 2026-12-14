@@ -81,7 +81,11 @@ export function AboutPage({ slug, lang }: { slug: Slug; lang: Lang }) {
         {blocks[1] && <div className="prose col" dangerouslySetInnerHTML={{ __html: blocks[1] }} />}
       </Band>
       <Band top={false}>
-        <SupportCard lang={lang} />
+        <SupportCard
+          lang={lang}
+          // Vision & Values already shows the family photo just above
+          img={slug === "our-vision" ? { src: "/img/c-together.jpg", alt: t("Two friends arm in arm watching the outdoor concert", "两位朋友搭着肩观看户外音乐会") } : undefined}
+        />
       </Band>
       <Band top={false}>
         <p className="label">{t("Continue exploring", "继续浏览")}</p>

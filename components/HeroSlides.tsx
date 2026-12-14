@@ -12,7 +12,7 @@ type Slide =
 const SLIDES: Slide[] = [
   { kind: "video", src: "/video/hero.mp4", poster: "/img/hero-poster.jpg", cap: ["Cyanotype workshop, HAR Creative Week 2026", "蓝晒工作坊，山书坊创意文化周 2026"] },
   { kind: "image", src: "/img/c-stage.jpg", alt: "Two musicians performing on the outdoor stage", cap: ["HOPE outdoor concert, HAR Creative Week 2026", "HOPE 草地音乐会，山书坊创意文化周 2026"] },
-  { kind: "image", src: "/img/o28.jpg", alt: "An audience listening to live music at HAR Book Club", cap: ["Music at HAR Book Club", "山书坊音乐会"] },
+  { kind: "image", src: "/img/o28.jpg", alt: "An audience at a public lecture at HAR Book Club", cap: ["Public Lectures at HAR Book Club", "山书坊公开讲座"] },
   { kind: "image", src: "/img/c-audience.jpg", alt: "Neighbours of all ages gathered on the lawn for the concert", cap: ["On the lawn at the HOPE concert, HAR Creative Week 2026", "HOPE 草地音乐会现场，山书坊创意文化周 2026"] },
   { kind: "video", src: "/video/print.mp4", cap: ["Making a shared print, HAR Creative Week 2026", "共同创作一幅蓝晒作品，山书坊创意文化周 2026"] },
   { kind: "image", src: "/img/c-exhibition.jpg", alt: "A visitor talks about the portraits in the group exhibition", cap: ["Group exhibition, HAR Creative Week 2026", "主题艺术展，山书坊创意文化周 2026"] },

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { pick, to, type Lang } from "@/lib/i18n";
 import type { Img } from "@/lib/types";
+import { Words } from "./Words";
 
 /** Two portrait photos side by side. */
 export function FigurePair({ imgs, caption }: { imgs: [Img, Img]; caption?: string }) {
@@ -104,15 +105,19 @@ export function Story({ href, img, title, small, chip }: { href: string; img: Im
   );
 }
 
-export function SupportCard({ lang, title }: { lang: Lang; title?: string }) {
+export function SupportCard({ lang, title, img }: { lang: Lang; title?: string; img?: Img }) {
   const t = pick(lang);
   return (
     <div className="fcard">
-      <div className="im">
-        <Fill img={{ src: "/img/h74.jpg", alt: t("A family at the Creative Week cyanotype workshop", "一家人参加创意文化周的蓝晒工作坊") }} sizes="(max-width:900px) 100vw, 540px" position="40% 40%" />
+      <div className="im people">
+        <Fill
+          img={img ?? { src: "/img/c-family-tree.jpg", alt: t("Three generations of a family by a tree in the garden", "一家三代在花园的树旁") }}
+          sizes="(max-width:900px) 100vw, 540px"
+          position="50% 39%"
+        />
       </div>
       <div className="tx">
-        <h2>{title ?? t("Support the Foundation", "支持基金会")}</h2>
+        <h2><Words lang={lang}>{title ?? t("Support the Foundation", "支持基金会")}</Words></h2>
         <p>{t("HAR Cultural Foundation Ltd is endorsed as a Deductible Gift Recipient. Donations of $2 or more are tax deductible in Australia.", "HAR 文化基金会是经认可的可抵税捐赠接收机构（DGR）。在澳大利亚，2 澳元或以上的捐款可抵扣税款。")}</p>
         <p style={{ marginTop: 12 }}>
           <Link className="pill" href={to(lang, "/support")}>{t("Discover ways to support", "了解支持方式")}</Link>

@@ -98,8 +98,9 @@ export async function HomeView({ lang }: { lang: Lang }) {
               <div className="stats" style={{ margin: "20px 0 28px" }}>
                 <div><b>6</b><span>{t("days", "天")}</span></div>
                 <div><b>8</b><span>{t("free events", "场免费活动")}</span></div>
-                <div><b>10</b><span>{t("artists", "位艺术家")}</span></div>
+                <div><b>12</b><span>{t("artists", "位艺术家")}</span></div>
                 <div><b>4</b><span>{t("lectures", "场讲座")}</span></div>
+                <div className="wide"><b>2000+</b><span>{t("people took part", "人到场参与")}</span></div>
               </div>
               <a className="pill ext" href={CW_URL} target="_blank" rel="noopener">{t("Visit harcreativeweek.com", "前往 harcreativeweek.com")}</a>
             </div>
