@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { ABN, ACNC_REGISTER_URL, ACNC_TICK, CW_URL, EMAIL } from "@/lib/site";
+import { ABN, ACNC_REGISTER_URL, ACNC_TICK, CW_URL, EMAIL, formsReady } from "@/lib/site";
 import { Newsletter } from "./Newsletter";
 import { pick, to, type Lang } from "@/lib/i18n";
 
@@ -70,7 +70,14 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="wrap row2">
           <div>
             <h4>{t("Get the latest from HAR", "获取 HAR 最新消息")}</h4>
-            <Newsletter lang={lang} />
+            {formsReady() ? (
+              <Newsletter lang={lang} />
+            ) : (
+              <p style={{ margin: 0, maxWidth: "24em" }}>
+                {t("To receive our news, please email", "如欲接收最新消息，请发送电邮至")}{" "}
+                <a className="tlink" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t("Newsletter sign-up", "订阅最新消息"))}`}>{EMAIL}</a>
+              </p>
+            )}
           </div>
           <div className="charity">
             <h4>{t("Registered charity", "注册慈善机构")}</h4>

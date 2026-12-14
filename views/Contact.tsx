@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { EMAIL, MAPS } from "@/lib/site";
+import { EMAIL, formsReady, MAPS } from "@/lib/site";
 import { PageHero } from "@/components/blocks";
 import { ContactForm } from "@/components/ContactForm";
+import { EmailPrompt } from "@/components/EmailPrompt";
 import { alternates, pick, type Lang } from "@/lib/i18n";
 
 export const contactMeta = (lang: Lang): Metadata => {
@@ -32,7 +33,16 @@ export function ContactView({ lang }: { lang: Lang }) {
             </dl>
             <p style={{ marginTop: 28 }}><a className="pill solid ext" href={MAPS} target="_blank" rel="noopener">{t("Open in Google Maps", "在 Google 地图中打开")}</a></p>
           </div>
-          <ContactForm lang={lang} />
+          {formsReady() ? (
+            <ContactForm lang={lang} />
+          ) : (
+            <EmailPrompt
+              title={t("Contact Us", "联系我们")}
+              text={t("Feel free to contact us with any questions. Please email us at:", "如有任何问题，欢迎与我们联系。请发送电邮至：")}
+              subject={t("Enquiry from the website", "网站咨询")}
+              button={t("Email us", "发送电邮")}
+            />
+          )}
         </div>
       </section>
     </>

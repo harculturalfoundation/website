@@ -8,7 +8,7 @@ const IMPACT: Record<number, [en: string, zh: string]> = {
   25: ["Helps the library buy books and reading materials.", "帮助图书馆添置书籍与阅读材料。"],
   50: ["Helps keep the reading room open and free.", "帮助阅览室持续免费开放。"],
   100: ["Supports reading groups at the library.", "支持图书馆的读书小组。"],
-  250: ["Helps grow the library’s collection.", "帮助图书馆扩充藏书。"],
+  250: ["Supports HAR Creative Week, presented with HAR Book Club.", "支持山书坊创意文化周。"],
 };
 const ANY_GIFT: [en: string, zh: string] = [
   "Every gift supports the library’s free reading room.",

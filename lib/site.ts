@@ -10,6 +10,9 @@ export const ABN = "62 693 799 183";
 export const DONATE_URL_ONCE = process.env.NEXT_PUBLIC_DONATE_URL_ONCE || "";
 export const DONATE_URL_MONTHLY = process.env.NEXT_PUBLIC_DONATE_URL_MONTHLY || "";
 
+/** Contact form and newsletter need Resend. Read at build time on the server: redeploy after adding the key. */
+export const formsReady = () => Boolean(process.env.RESEND_API_KEY);
+
 /** Official ACNC Registered Charity Tick, supplied by the foundation. Show unaltered and link to the register. */
 export const ACNC_TICK = "/img/acnc-tick.png";
 export const ACNC_REGISTER_URL = "https://www.acnc.gov.au/charity/charities?search=62693799183";

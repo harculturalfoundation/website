@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
       { source: "/home", destination: "/", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/donate", destination: "/support", permanent: true },
+      // Old template pages that only ever held placeholder text
+      { source: "/blog", destination: "/journal", permanent: true },
+      { source: "/blog/:path*", destination: "/journal", permanent: true },
+      { source: "/support-for-communities", destination: "/about-us", permanent: true },
+      { source: "/materials-for-learning", destination: "/harbookclub", permanent: true },
+      { source: "/cart", destination: "/support", permanent: true },
     ];
   },
 };
